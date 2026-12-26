@@ -299,23 +299,23 @@ function renderList(){
  }));
 }
 function isSectionLine(line){
- return /^\\[(?:Intro|Solo|Interlúdio|Interludio|Final|Primeira Parte|Segunda Parte|Refrão|Refrão Final)\\]$/i.test(String(line??"").trim());
+ return /^\[(?:Intro|Solo|Interlúdio|Interludio|Final|Primeira Parte|Segunda Parte|Refrão|Refrão Final)\]$/i.test(String(line??"").trim());
 }
-function sectionLabel(line){return String(line).trim().replace(/[\\[\\]]/g,"");}
+function sectionLabel(line){return String(line).trim().replace(/[\[\]]/g,"");}
 function tabletStage(){
  return window.matchMedia("(min-width:700px) and (max-width:1400px) and (hover:none)").matches;
 }
 function scoreBlocks(lines){
  const blocks=[];
  for(let i=0;i<lines.length;i++){
-  const original=String(lines[i]??"").replace(/\\u200B/g,"");
+  const original=String(lines[i]??"").replace(/\u200B/g,"");
   const trimmed=original.trim();
   if(!trimmed){
    if(blocks.length&&blocks[blocks.length-1].type!=="blank")blocks.push({type:"blank",weight:.35});
    continue;
   }
   if(isSectionLine(original)){
-   if(view==="letras"&&/^\\[(?:Intro|Solo|Interlúdio|Interludio|Final)\\]$/i.test(trimmed))continue;
+   if(view==="letras"&&/^\[(?:Intro|Solo|Interlúdio|Interludio|Final)\]$/i.test(trimmed))continue;
    blocks.push({type:"section",text:sectionLabel(original),weight:1.15});
    continue;
   }
@@ -327,7 +327,7 @@ function scoreBlocks(lines){
   }
   if(chord){
    let lyric="";
-   const next=lines[i+1]===undefined?"":String(lines[i+1]).replace(/\\u200B/g,"");
+   const next=lines[i+1]===undefined?"":String(lines[i+1]).replace(/\u200B/g,"");
    if(next.trim()&&!isChordLine(next)&&!isSectionLine(next)){lyric=next;i++;}
    blocks.push({type:"pair",chord:transposeLine(original,semitones),lyric,weight:lyric?2:1});
   }else{
