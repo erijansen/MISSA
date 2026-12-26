@@ -46,7 +46,7 @@ h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(26px,3.2vw,42px);
 .hero p{margin:0;color:#eaf0f6;font-size:16px;max-width:850px;line-height:1.5}
 .tabs-wrap{position:sticky;top:0;z-index:20;padding:9px 0;background:linear-gradient(var(--bg) 82%,#edf1f500)}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:680px;margin:0 auto 10px}
-.tab{min-height:56px;border:1px solid #cbd8e5;background:#fff;border-radius:14px;padding:12px 18px;font-weight:900;font-size:17px;color:var(--navy);box-shadow:0 3px 10px #0b315d0d}
+.tab{display:flex;align-items:center;justify-content:center;text-decoration:none;min-height:56px;border:1px solid #cbd8e5;background:#fff;border-radius:14px;padding:12px 18px;font-weight:900;font-size:17px;color:var(--navy);box-shadow:0 3px 10px #0b315d0d}
 .tab.active{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 6px 16px #0b315d30}
 .layout{display:grid;grid-template-columns:minmax(265px,315px) minmax(0,1fr);gap:18px;align-items:start}
 .playlist,.viewer{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);min-width:0}
@@ -141,10 +141,10 @@ body.view-lyrics .transpose{display:none}
   <nav class="tabs" aria-label="Forma de acompanhamento">
    <button class="tab active" id="tabCifras" type="button" aria-pressed="true">🎸 Cifras</button>
    <button class="tab" id="tabLetras" type="button" aria-pressed="false">🎤 Letras</button>
-   <button class="tab" id="tabFolheto" type="button" aria-pressed="false">📖 Folheto</button>
+   <a class="tab" id="tabFolheto" href="folheto.html">📖 Folheto</a>
   </nav>
  </div>
- <section class="folheto-panel" id="folhetoPanel" hidden aria-label="Folheto litúrgico"><div class="folheto-heading"><div><div class="songmeta">LITURGIA DA CELEBRAÇÃO</div><h2 class="songtitlemain">Festa da Sagrada Família de Jesus, Maria e José</h2><p>Folheto litúrgico — 27 de dezembro de 2026 · Ano B</p></div><a class="pdf-open" href="https://drive.google.com/file/d/1bQeEGkOQMMWUAz66DAnoUK9lxskwFnPZ/view" target="_blank" rel="noopener">Abrir PDF em nova aba ↗</a></div><iframe class="pdf-frame" title="Folheto litúrgico da Festa da Sagrada Família" src="https://drive.google.com/file/d/1bQeEGkOQMMWUAz66DAnoUK9lxskwFnPZ/preview" allow="autoplay"></iframe></section>
+ 
  <div class="layout" id="musicLayout">
   <aside class="playlist" aria-label="Lista de músicas">
    <h2 id="listHeading">Repertório da celebração</h2>
@@ -240,24 +240,20 @@ function renderSong(){
 }
 function setView(next){
  view=next;document.body.classList.toggle("view-lyrics",view==="letras");
- $("musicLayout").hidden=view==="folheto";$("folhetoPanel").hidden=view!=="folheto";
- $("tabCifras").classList.toggle("active",view==="cifras");
+  $("tabCifras").classList.toggle("active",view==="cifras");
  $("tabLetras").classList.toggle("active",view==="letras");
- $("tabFolheto").classList.toggle("active",view==="folheto");
  $("tabCifras").setAttribute("aria-pressed",String(view==="cifras"));
  $("tabLetras").setAttribute("aria-pressed",String(view==="letras"));
- $("tabFolheto").setAttribute("aria-pressed",String(view==="folheto"));
  renderSong();
 }
 $("tabCifras").addEventListener("click",()=>setView("cifras"));
 $("tabLetras").addEventListener("click",()=>setView("letras"));
- $("tabFolheto").addEventListener("click",()=>setView("folheto"));
-$("lower").addEventListener("click",()=>{semitones--;renderSong();});
+ $("lower").addEventListener("click",()=>{semitones--;renderSong();});
 $("raise").addEventListener("click",()=>{semitones++;renderSong();});
 $("reset").addEventListener("click",()=>{semitones=0;renderSong();});
 $("previous").addEventListener("click",()=>{currentIndex=(currentIndex-1+songs.length)%songs.length;semitones=0;renderSong();});
 $("next").addEventListener("click",()=>{currentIndex=(currentIndex+1)%songs.length;semitones=0;renderSong();});
-renderSong();
+if(window.location.hash==="#letras")setView("letras");else renderSong();
 </script>
 </body>
 </html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b315d">
+<title>Folheto Litúrgico — Festa da Sagrada Família | CIFRAS DA MISSA</title>
+<meta name="description" content="Folheto litúrgico da Festa da Sagrada Família de Jesus, Maria e José — 27 de dezembro de 2026, Ano B.">
+<link rel="icon" type="image/png" href="assets/Equipe_Musica.png">
+<style>
+
+:root{--navy:#0b315d;--blue:#164b7a;--gold:#d8a927;--ink:#17212b;--muted:#667789;--bg:#edf1f5;--line:#d7e0e9;--chord:#a84408;--white:#fff;--shadow:0 9px 28px rgba(11,49,93,.08)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+.topbar{background:var(--navy);color:#fff;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 3px 16px #0b315d30}
+.brand{display:flex;align-items:center;gap:12px;font-weight:950;letter-spacing:.04em;min-width:0}
+.brand-mark{width:44px;height:44px;flex:0 0 44px;object-fit:contain}
+.brand-name{font-size:16px;line-height:1.15}
+.brand small{display:block;color:#f3d98d;font-size:10px;letter-spacing:.13em;margin-top:4px}
+.top-tag{font-size:12px;color:#f8e9b9;font-weight:800;white-space:nowrap}
+main{max-width:1420px;margin:0 auto;padding:22px 22px 48px}
+.hero{background:linear-gradient(118deg,#09294e,#164b7a 70%,#1d5a85);color:#fff;border-radius:21px;padding:26px 30px;margin-bottom:16px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero:after{content:"✦";position:absolute;right:28px;top:-35px;font-size:185px;line-height:1;color:#d8a92722;pointer-events:none}
+.kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#f2d88c;font-weight:850}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(26px,3.2vw,42px);line-height:1.12;margin:9px 0 8px;max-width:980px}
+.hero p{margin:0;color:#eaf0f6;font-size:16px;max-width:850px;line-height:1.5}
+.tabs-wrap{position:sticky;top:0;z-index:20;padding:9px 0;background:linear-gradient(var(--bg) 82%,#edf1f500)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:680px;margin:0 auto 10px}
+.tab{display:flex;align-items:center;justify-content:center;text-decoration:none;min-height:56px;border:1px solid #cbd8e5;background:#fff;border-radius:14px;padding:12px 18px;font-weight:900;font-size:17px;color:var(--navy);box-shadow:0 3px 10px #0b315d0d}
+.tab.active{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 6px 16px #0b315d30}
+.layout{display:grid;grid-template-columns:minmax(265px,315px) minmax(0,1fr);gap:18px;align-items:start}
+.playlist,.viewer{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);min-width:0}
+.playlist{padding:13px;max-height:calc(100vh - 160px);overflow:auto;overscroll-behavior:contain;position:sticky;top:82px}
+.playlist h2{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin:7px 9px 11px}
+.songpick{display:block;width:100%;min-height:54px;text-align:left;border:0;border-radius:11px;background:transparent;padding:9px 11px;margin:3px 0;color:var(--ink)}
+.songpick:hover{background:#f2f6fa}
+.songpick.active{background:#eaf1f8;box-shadow:inset 4px 0 var(--gold)}
+.songpick .number{font-weight:950;color:#b18417;display:inline-block;min-width:35px;font-size:14px}
+.songpick .role{display:block;font-size:10px;color:#738294;font-weight:850;letter-spacing:.075em;margin:3px 0}
+.songpick .songtitle{font-weight:800;font-size:14px;line-height:1.28}
+.list-divider{height:1px;background:var(--line);margin:12px 8px}
+.viewer{padding:clamp(18px,2.2vw,28px);min-height:480px}
+.songmeta{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#778596;font-weight:900}
+.songtitlemain{font-size:clamp(23px,2.5vw,34px);line-height:1.2;font-weight:950;color:var(--navy);margin:8px 0 17px}
+.songtools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:17px}
+.keylabel{font-weight:900;color:var(--navy);background:#f1f5f9;padding:9px 13px;border-radius:10px;font-size:15px}
+.transpose{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.transpose button{min-height:44px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 13px;font-weight:850;color:var(--navy)}
+.transpose .reset{min-width:120px}
+.songlinks{margin:12px 0 15px;min-height:20px}
+.songlinks a{color:var(--blue);font-weight:850;text-decoration:none}
+.songlinks a:hover{text-decoration:underline}
+.notice{border-left:4px solid var(--gold);background:#fff8e6;padding:12px 14px;border-radius:9px;margin:12px 0 17px;color:#5c4a20;font-size:14px;line-height:1.45}
+.score-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:6px}
+.songtext{font:16px/1.65 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;white-space:pre;min-width:max-content}
+.line{min-height:1.45em;white-space:pre}
+.line.chord{color:var(--chord);font-weight:950}
+.line.blank{min-height:.75em}
+.line.section{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--blue);font-weight:900;font-size:13px;letter-spacing:.04em;padding-top:5px}
+.viewerfooter{display:flex;justify-content:space-between;gap:12px;margin-top:25px;border-top:1px solid var(--line);padding-top:15px}
+.navbtn{min-height:48px;border:1px solid var(--line);background:#f8fafc;border-radius:11px;padding:10px 16px;font-weight:850;color:var(--navy)}
+.footnote{color:#697889;font-size:12px;line-height:1.5;margin:17px 3px 0}
+body.view-lyrics .transpose{display:none}
+.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.folheto-panel{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:clamp(14px,2vw,24px);min-width:0}
+.folheto-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.folheto-heading .songtitlemain{margin-bottom:6px}.folheto-heading p{margin:0;color:var(--muted);font-size:14px}
+.pdf-open{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 14px;border:1px solid var(--line);border-radius:10px;color:var(--navy);font-weight:850;text-decoration:none}
+.pdf-frame{display:block;width:100%;height:min(78vh,1050px);min-height:620px;border:0;border-radius:10px;background:#eef2f6}
+@media(max-width:699px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.tab{padding:8px 4px;font-size:12px}.pdf-frame{height:72vh;min-height:480px}.folheto-panel{padding:12px}}
+@media(min-width:1024px) and (max-width:1399px){main{max-width:1320px;padding:20px}.layout{grid-template-columns:285px minmax(0,1fr);gap:16px}.songtext{font-size:15.5px}}
+@media(min-width:700px) and (max-width:1023px){
+ main{padding:17px 18px 36px}.hero{padding:24px 25px}
+ .layout{grid-template-columns:minmax(0,1fr);gap:14px}
+ .playlist{position:static;max-height:270px;padding:12px}
+ .song-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 7px}
+ .songpick{min-height:60px;margin:0}
+ .viewer{padding:22px;min-height:420px}
+ .songtext{font-size:16px;line-height:1.7}
+ .tab{min-height:60px;font-size:18px}
+ .transpose button{min-height:48px;padding:10px 16px}
+}
+@media(min-width:700px) and (max-width:1023px) and (orientation:landscape){
+ main{max-width:1450px;padding:15px 18px 32px}
+ .layout{grid-template-columns:260px minmax(0,1fr);gap:14px}
+ .playlist{position:sticky;top:78px;max-height:calc(100vh - 145px)}
+ .song-list{display:block}.songpick{min-height:49px}
+ .viewer{padding:20px}
+}
+@media(max-width:699px){
+ .topbar{padding:10px 13px}.brand-mark{width:38px;height:38px;flex-basis:38px}
+ .brand-name{font-size:13px}.brand small{font-size:8px}.top-tag{display:none}
+ main{padding:12px 10px 28px}.hero{padding:19px 17px;border-radius:15px}
+ .hero p{font-size:14px}.tabs{gap:7px}.tab{min-height:52px;padding:10px 8px;font-size:14px}
+ .layout{grid-template-columns:1fr;gap:12px}
+ .playlist{position:static;max-height:220px;padding:10px}
+ .song-list{display:block}.songpick{min-height:48px;padding:8px 9px}
+ .songpick .songtitle{font-size:13px}.viewer{padding:16px;min-height:350px}
+ .songtext{font-size:14px;line-height:1.65}.viewerfooter{margin-top:18px}
+ .navbtn{min-height:44px;padding:9px 12px;font-size:13px}
+ .transpose{width:100%}.transpose button{flex:1}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+.folheto-page{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:clamp(14px,2vw,24px);min-width:0}
+.folheto-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.folheto-heading .songtitlemain{margin-bottom:6px}.folheto-heading p{margin:0;color:var(--muted);font-size:14px}
+.pdf-open{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 14px;border:1px solid var(--line);border-radius:10px;color:var(--navy);font-weight:850;text-decoration:none}
+.pdf-frame{display:block;width:100%;height:calc(100vh - 330px);min-height:620px;border:0;border-radius:10px;background:#eef2f6}
+@media(max-width:699px){.pdf-frame{height:calc(100vh - 290px);min-height:520px}.folheto-page{padding:12px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="brand">
+  <img class="brand-mark" src="assets/Equipe_Musica.png" alt="Emblema musical da Capela BNN">
+  <span class="brand-name">CIFRAS DA MISSA<small>CAPELA DA BASE NAVAL DE NATAL</small></span>
+ </div>
+ <span class="top-tag">FOLHETO · 27 DEZ 2026</span>
+</header>
+<main>
+ <section class="hero">
+  <div class="kicker">27 DE DEZEMBRO DE 2026 · OITAVA DO NATAL</div>
+  <h1>Festa da Sagrada Família de Jesus, Maria e José</h1>
+  <p>Folheto litúrgico da celebração — consulte as leituras, orações e orientações da Missa nesta página, separada do repertório musical.</p>
+ </section>
+ <div class="tabs-wrap">
+  <nav class="tabs" aria-label="Navegação do site">
+   <a class="tab" href="index.html#cifras">🎸 Cifras</a>
+   <a class="tab" href="index.html#letras">🎤 Letras</a>
+   <a class="tab active" href="folheto.html" aria-current="page">📖 Folheto</a>
+  </nav>
+ </div>
+ <section class="folheto-page" aria-label="Folheto litúrgico">
+  <div class="folheto-heading">
+   <div>
+    <div class="songmeta">LITURGIA DA CELEBRAÇÃO</div>
+    <h2 class="songtitlemain">Folheto da Missa — 27 de dezembro de 2026</h2>
+    <p>Festa da Sagrada Família de Jesus, Maria e José · Ano B</p>
+   </div>
+   <a class="pdf-open" href="https://drive.google.com/file/d/1bQeEGkOQMMWUAz66DAnoUK9lxskwFnPZ/view" target="_blank" rel="noopener">Abrir PDF em nova aba ↗</a>
+  </div>
+  <iframe class="pdf-frame" title="Folheto litúrgico da Festa da Sagrada Família" src="https://drive.google.com/file/d/1bQeEGkOQMMWUAz66DAnoUK9lxskwFnPZ/preview" allow="autoplay"></iframe>
+ </section>
+</main>
+</body>
+</html>
