@@ -344,9 +344,14 @@ function scoreColumnCount(blocks){
  const pairs=blocks.filter(b=>b.type==="pair"&&(view==="letras"||b.chord)).length;
  if(document.body.classList.contains("song-focus")){
   const landscape=window.matchMedia("(orientation:landscape)").matches;
-  if(landscape&&pairs>30)return 3;
-  if(pairs>12)return 2;
-  return 1;
+  // Em retrato, prioriza a leitura contínua em uma coluna; só divide músicas longas.
+  // Em paisagem, usa colunas adicionais quando necessário para evitar corte vertical.
+  if(landscape){
+   if(pairs>34)return 3;
+   if(pairs>16)return 2;
+   return 1;
+  }
+  return pairs>20?2:1;
  }
  return tabletLayout()&&pairs>18?2:1;
 }
