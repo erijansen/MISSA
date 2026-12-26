@@ -129,6 +129,23 @@ body.view-lyrics .transpose{display:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 
 .topbar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;padding:7px 18px;min-height:68px}.topbar .brand-mark{width:48px;height:52px;flex:0 0 48px;object-fit:contain}.institutional-marks{display:flex;align-items:center;justify-content:center;gap:20px}.institutional-marks img{display:block;width:56px;height:52px;object-fit:contain}.topbar .top-tag{justify-self:end;text-align:right}@media(max-width:699px){.topbar{grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:7px 10px}.topbar .brand{gap:6px}.topbar .brand-mark{width:32px;height:40px;flex-basis:32px}.institutional-marks{gap:5px}.institutional-marks img{width:29px;height:35px}.topbar .brand-name{font-size:11px}.topbar .brand small{font-size:7px}.topbar .top-tag{display:none}}
+
+/* Cabeçalho institucional — referência 27DEZ2026 */
+.topbar{min-height:68px;padding:5px 18px;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+.hero{max-width:1320px;margin:0 auto 16px;padding:14px 40px;border-radius:20px;background:linear-gradient(112deg,#09294e,#1d5a85)}
+.hero:after{display:none}
+.hero-inner{grid-template-columns:1fr 1fr .86fr;gap:clamp(20px,4vw,65px);align-items:center;min-height:185px}
+.institutional-logo{position:relative;display:grid;place-items:center;min-width:0;text-align:center}
+.institutional-logo img{display:block;width:100%;height:auto;max-height:150px;object-fit:contain}
+.institutional-logo .logo-fallback{font-family:Georgia,serif;font-size:clamp(20px,2.6vw,38px);line-height:1.12;color:white}
+.logo-fallback small{display:block;font-family:system-ui,sans-serif;font-size:clamp(8px,1vw,14px);letter-spacing:.14em;margin-top:10px}
+.logo-fallback .ornament{display:block;color:#e3bd44;font-size:16px;margin-top:5px}
+.hero .hero-art{width:100%;max-width:250px;max-height:190px;aspect-ratio:auto;object-fit:contain;justify-self:center;border:0;border-radius:0;box-shadow:none;background:transparent}
+.tabs{max-width:650px;gap:10px;margin-bottom:6px}
+.tab{min-height:53px;border-radius:14px;font-size:16px}
+.tabs-wrap{top:env(safe-area-inset-top,0px)}
+@media(max-width:699px){.topbar{grid-template-columns:minmax(0,1fr) auto;min-height:60px;padding:7px 10px}.hero{padding:16px 12px;margin-bottom:9px;border-radius:15px}.hero-inner{grid-template-columns:1fr 1fr;gap:14px;min-height:0}.institutional-logo img{max-height:90px}.hero .hero-art{grid-column:1/-1;max-width:180px;max-height:140px}.logo-fallback{font-size:19px!important}.tab{min-height:52px;font-size:14px;padding:8px 4px}}
+
 </style>
 </head>
 <body>
@@ -141,14 +158,17 @@ body.view-lyrics .transpose{display:none}
  <span class="top-tag">REPERTÓRIO · 27 DEZ 2026</span>
 </header>
 <main>
- <section class="hero">
+ <section class="hero" aria-label="Identidade institucional e Festa da Sagrada Família">
   <div class="hero-inner">
-   <div class="hero-copy">
-    <div class="kicker">27 DE DEZEMBRO DE 2026 · OITAVA DO NATAL</div>
-    <h1>Festa da Sagrada Família de Jesus, Maria e José</h1>
-    <p>Escolha uma música e alterne entre cifras para violão e letras para o canto. Interface ajustada para iPad e tablets Android.</p>
+   <div class="institutional-logo">
+    <img src="assets/paroquia-logo.webp" alt="Paróquia Militar São Pedro Pescador" onerror="this.hidden=true;this.style.display='none';this.nextElementSibling.hidden=false">
+    <div class="logo-fallback" hidden><span>Paróquia Militar</span><br><i>São Pedro Pescador</i><span class="ornament">━━━━ ❧ ━━━━</span></div>
    </div>
-   <img class="hero-art" src="assets/sagrada-familia-cabecalho.webp" alt="Ilustração colorida da Sagrada Família de Jesus, Maria e José">
+   <div class="institutional-logo">
+    <img src="assets/pastoreio-logo.webp" alt="Pastoreio — Ordinariado Militar do Brasil" onerror="this.hidden=true;this.style.display='none';this.nextElementSibling.hidden=false">
+    <div class="logo-fallback" hidden>PASTOREIO<small>ORDINARIADO MILITAR DO BRASIL</small><span class="ornament">━━━━ ❧ ━━━━</span></div>
+   </div>
+   <img class="hero-art" src="assets/sagrada-familia-cartao.webp" onerror="this.onerror=null;this.src='assets/sagrada-familia-cabecalho.webp'" alt="Festa da Sagrada Família de Jesus, Maria e José — Oitava do Natal">
   </div>
  </section>
  <div class="tabs-wrap">
