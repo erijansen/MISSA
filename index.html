@@ -163,10 +163,9 @@ body.view-lyrics .transpose{display:none}
  .songtools{flex:0 0 auto}
  .score-scroll{flex:1 1 auto;min-height:0;overflow:hidden;padding-bottom:0}
  .songtext{height:100%;min-width:0;white-space:normal}
- .score-columns{align-items:start}
  .viewerfooter{flex:0 0 auto;margin-top:10px;padding-top:9px}
 }
-body.song-focus{overflow:hidden}
+body.song-focus{overflow:hidden;overscroll-behavior:none}
 body.song-focus .viewer{
  position:fixed;inset:0;z-index:1000;width:100vw;height:100vh;height:100dvh;min-height:0;
  margin:0;padding:clamp(10px,1.8vw,22px);border:0;border-radius:0;box-shadow:none;
@@ -337,7 +336,7 @@ function tabletLayout(){
  return window.matchMedia("(min-width:700px) and (max-width:1400px)").matches;
 }
 function scoreColumnCount(blocks){
- const pairs=blocks.filter(b=>b.type==="pair"&&b.chord).length;
+ const pairs=blocks.filter(b=>b.type==="pair"&&(view==="letras"||b.chord)).length;
  if(document.body.classList.contains("song-focus")){
   const landscape=window.matchMedia("(orientation:landscape)").matches;
   if(landscape&&pairs>30)return 3;
